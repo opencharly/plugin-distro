@@ -64,7 +64,7 @@ debian:
   `params/cue_types_gen.go`, `resolve_test.go`, `resolve_parity_test.go`,
   `schema_parity_test.go`, `cmd/serve/main.go`.
 - `charly.yml` — the root project manifest (`discover: candy`).
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 
 ## Related
 
