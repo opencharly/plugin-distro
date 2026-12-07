@@ -2,7 +2,7 @@
 //
 // WHY THIS DEF MIRRORS spec's #Os AND NOT #DistroInput: the two spell three concepts
 // differently — `inherit`/`inherit_package` against `inherits`/`inherit_packages`, and a
-// grouped `bootstrapper` against three flattened fields. An `os:` gate that mirrored the
+// grouped `bootstrapper` against two flattened fields. An `os:` gate that mirrored the
 // legacy names would accept bodies core then rejects, which is the drift this file's
 // sibling parity test exists to catch; it caught exactly these three on the first run.
 //
@@ -35,7 +35,7 @@
 // ── the five fields an os adds ───────────────────────────────────────────────
 
 // #OsPackageManager — the package managers charly drives (DESIGN.cue:166).
-#OsPackageManager: *"dnf" | "apt" | "pacman" | "apk" | "zypper"
+#OsPackageManager: *"dnf" | "apt" | "pacman" | "zypper"
 
 // #OsInit — the init node per role (DESIGN.cue:836). Both roles are REQUIRED: an os that
 // named only one could not build both a container and a system image of itself.
@@ -79,12 +79,11 @@
 }
 
 // #OsBootstrapper — the from-scratch tools, by the family that ships them. The contract
-// groups the three the build vocabulary flattens (distro.cue's pacstrap / debootstrap /
-// alpine_bootstrap), which is why this def exists instead of three fields: an `os:` node
-// says WHICH bootstrappers it has, and the grouping is what makes "an os may have several"
-// expressible as one field rather than as an implicit convention.
+// groups the two the build vocabulary flattens (distro.cue's pacstrap / debootstrap), which
+// is why this def exists instead of two fields: an `os:` node says WHICH bootstrappers it
+// has, and the grouping is what makes "an os may have several" expressible as one field
+// rather than as an implicit convention.
 #OsBootstrapper: {
 	pacstrap?:    string & !=""
 	debootstrap?: string & !=""
-	alpine?:      string & !=""
 }
