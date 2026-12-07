@@ -15,7 +15,7 @@ func TestResolveDistro_FieldCopyAndMethods(t *testing.T) {
 	body, err := json.Marshal(spec.Distro{
 		Version: "1",
 		Format: map[string]*spec.Format{
-			"deb": {Secondary: true},
+			"deb": {},
 			"rpm": {},
 		},
 	})
@@ -30,8 +30,8 @@ func TestResolveDistro_FieldCopyAndMethods(t *testing.T) {
 	if r == nil || r.Version != "1" || len(r.Format) != 2 {
 		t.Fatalf("field copy failed: %+v", r)
 	}
-	if got := r.PrimaryFormat(); got != "rpm" {
-		t.Errorf("PrimaryFormat = %q, want rpm (deb is secondary)", got)
+	if got := r.PrimaryFormat(); got != "deb" {
+		t.Errorf("PrimaryFormat = %q, want deb (the deterministic first format name)", got)
 	}
 	if string(r.Raw) != string(body) {
 		t.Errorf("Raw not preserved through resolve")

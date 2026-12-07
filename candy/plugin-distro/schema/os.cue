@@ -35,7 +35,7 @@
 // ── the five fields an os adds ───────────────────────────────────────────────
 
 // #OsPackageManager — the package managers charly drives (DESIGN.cue:166).
-#OsPackageManager: *"dnf" | "apt" | "pacman" | "apk" | "zypper"
+#OsPackageManager: *"dnf" | "apt" | "pacman" | "zypper"
 
 // #OsInit — the init node per role (DESIGN.cue:836). Both roles are REQUIRED: an os that
 // named only one could not build both a container and a system image of itself.
@@ -86,5 +86,4 @@
 #OsBootstrapper: {
 	pacstrap?:    string & !=""
 	debootstrap?: string & !=""
-	alpine?:      string & !=""
 }

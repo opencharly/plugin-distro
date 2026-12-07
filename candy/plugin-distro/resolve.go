@@ -33,7 +33,6 @@ func resolveDistro(in spec.DistroResolveInput) (spec.DistroResolveReply, error) 
 		BaseUser:        d.BaseUser,
 		Pacstrap:        d.Pacstrap,
 		Debootstrap:     d.Debootstrap,
-		AlpineBootstrap: d.AlpineBootstrap,
 		Bootloader:      d.Bootloader,
 		DiskLayout:      d.DiskLayout,
 		Installer:       d.Installer,

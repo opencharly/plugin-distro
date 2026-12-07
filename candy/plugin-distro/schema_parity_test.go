@@ -280,7 +280,7 @@ func TestOsOnlyInnerDefsMatchSpec(t *testing.T) {
 	// #OsPackageManager is a WORD SET, not a struct, so it is compared as words rather than
 	// as fields: every manager it admits must be one spec's _packageManager declares, or an
 	// authored `package_manager:` would pass this gate and fail the contract.
-	for _, word := range []string{"dnf", "apt", "pacman", "apk", "zypper"} {
+	for _, word := range []string{"dnf", "apt", "pacman", "zypper"} {
 		if !strings.Contains(src, `"`+word+`"`) {
 			t.Errorf("#OsPackageManager does not admit %q — spec's _packageManager does", word)
 		}

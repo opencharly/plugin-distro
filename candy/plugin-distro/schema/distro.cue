@@ -39,7 +39,6 @@
 	base_user?:        #DsBaseUser
 	pacstrap?:         #DsPacstrap
 	debootstrap?:      #DsDebootstrap
-	alpine_bootstrap?: #DsAlpineBootstrap
 	bootloader?:       #DsBootloader
 	disk_layout?:      #DsDiskLayout
 	dnf?:              #DsDnf
@@ -61,7 +60,6 @@
 	present_template?: string
 	phase?:              #DsPhaseSet
 	validate?: [...#DsFormatRule]
-	secondary?: bool
 	local_pkg?: #DsLocalPkg
 }
 
@@ -105,9 +103,6 @@
 	url:         string & =~"^https?://"
 	suite?:      string
 	components?: string
-}
-#DsAlpineBootstrap: {
-	mirror_url?: string & =~"^https?://"
 }
 #DsBootloader: {
 	install_template?:   string
