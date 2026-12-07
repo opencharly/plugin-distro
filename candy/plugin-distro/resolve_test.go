@@ -7,15 +7,15 @@ import (
 	"github.com/opencharly/spec/spec"
 )
 
-// TestResolveDistro_FieldCopyAndMethods covers the distro de-type (Cutover M):
-// OpResolve projects spec.Distro → ResolvedDistro (field-copy + Raw), and the mirrored
-// PrimaryFormat method must skip a secondary format. Without the resolve leg + the
-// method mirror, the build engine cannot read the de-typed distro.
-func TestResolveDistro_FieldCopyAndMethods(t *testing.T) {
+// TestResolveDistro_FieldCopy covers the distro de-type (Cutover M): OpResolve
+// projects spec.Distro → ResolvedDistro, carrying every declared package format
+// through unchanged and preserving Raw. Without the resolve leg the build
+// engine cannot read the de-typed distro.
+func TestResolveDistro_FieldCopy(t *testing.T) {
 	body, err := json.Marshal(spec.Distro{
 		Version: "1",
 		Format: map[string]*spec.Format{
-			"deb": {},
+			"deb": {PresentTemplate: "dpkg-query"},
 			"rpm": {},
 		},
 	})
@@ -30,8 +30,8 @@ func TestResolveDistro_FieldCopyAndMethods(t *testing.T) {
 	if r == nil || r.Version != "1" || len(r.Format) != 2 {
 		t.Fatalf("field copy failed: %+v", r)
 	}
-	if got := r.PrimaryFormat(); got != "deb" {
-		t.Errorf("PrimaryFormat = %q, want deb (the deterministic first format name)", got)
+	if got := r.Format["deb"].PresentTemplate; got != "dpkg-query" {
+		t.Errorf("Format[deb].PresentTemplate = %q, want dpkg-query", got)
 	}
 	if string(r.Raw) != string(body) {
 		t.Errorf("Raw not preserved through resolve")

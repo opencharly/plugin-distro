@@ -40,7 +40,6 @@ func TestResolveDistro_CarriesEveryResolvedField(t *testing.T) {
 		"base_user":        map[string]any{"name": "user", "uid": 1000, "gid": 1000, "home": "/home/user"},
 		"pacstrap":         map[string]any{"base_package": []string{"base"}},
 		"debootstrap":      map[string]any{"suite": "trixie"},
-		"alpine_bootstrap": map[string]any{"branch": "edge"},
 		"bootloader":       map[string]any{"install_template": "echo install"},
 		"disk_layout":      map[string]any{"esp_mount_point": "/boot"},
 		"installer": map[string]any{

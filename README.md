@@ -28,8 +28,7 @@ The authored body is validated at runtime against the self-contained
 - `format` — per-package-format templates (`section_field`, `uninstall_template`,
   `phase`, `validate`, `local_pkg`).
 - `base_user` — the pre-existing uid-1000 account of the upstream base image.
-- `pacstrap` / `debootstrap` / `alpine_bootstrap` — bootstrap-from-scratch
-  vocabulary.
+- `pacstrap` / `debootstrap` — bootstrap-from-scratch vocabulary.
 - `bootloader` / `disk_layout` / `installer` — the on-disk / unattended-install
   shape for bootstrap VMs.
 - `inherits` / `inherit_packages` / `version` / `workaround` / `dnf`.
