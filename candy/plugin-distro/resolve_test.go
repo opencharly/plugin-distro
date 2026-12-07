@@ -7,11 +7,11 @@ import (
 	"github.com/opencharly/spec/spec"
 )
 
-// TestResolveDistro_FieldCopyAndMethods covers the distro de-type (Cutover M):
-// OpResolve projects spec.Distro → ResolvedDistro, carrying every declared package
-// format through unchanged and preserving Raw. Without the resolve leg the build
+// TestResolveDistro_FieldCopy covers the distro de-type (Cutover M): OpResolve
+// projects spec.Distro → ResolvedDistro, carrying every declared package format
+// through unchanged and preserving Raw. Without the resolve leg the build
 // engine cannot read the de-typed distro.
-func TestResolveDistro_FieldCopyAndMethods(t *testing.T) {
+func TestResolveDistro_FieldCopy(t *testing.T) {
 	body, err := json.Marshal(spec.Distro{
 		Version: "1",
 		Format: map[string]*spec.Format{
