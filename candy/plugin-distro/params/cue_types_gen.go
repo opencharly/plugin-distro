@@ -52,8 +52,6 @@ type DistroInput struct {
 
 	Debootstrap DsDebootstrap `yaml:"debootstrap,omitempty" json:"debootstrap,omitempty"`
 
-	Alpine_bootstrap DsAlpineBootstrap `yaml:"alpine_bootstrap,omitempty" json:"alpine_bootstrap,omitempty"`
-
 	Bootloader DsBootloader `yaml:"bootloader,omitempty" json:"bootloader,omitempty"`
 
 	Disk_layout DsDiskLayout `yaml:"disk_layout,omitempty" json:"disk_layout,omitempty"`
@@ -94,8 +92,6 @@ type DsFormat struct {
 	Phase DsPhaseSet `yaml:"phase,omitempty" json:"phase,omitempty"`
 
 	Validate []DsFormatRule `yaml:"validate,omitempty" json:"validate,omitempty"`
-
-	Secondary bool `yaml:"secondary,omitempty" json:"secondary,omitempty"`
 
 	Local_pkg DsLocalPkg `yaml:"local_pkg,omitempty" json:"local_pkg,omitempty"`
 }
@@ -190,10 +186,6 @@ type DsDebootstrapRepo struct {
 	Suite string `yaml:"suite,omitempty" json:"suite,omitempty"`
 
 	Components string `yaml:"components,omitempty" json:"components,omitempty"`
-}
-
-type DsAlpineBootstrap struct {
-	Mirror_url string `yaml:"mirror_url,omitempty" json:"mirror_url,omitempty"`
 }
 
 type DsBootloader struct {
@@ -326,16 +318,14 @@ type OsInput struct {
 }
 
 // #OsBootstrapper — the from-scratch tools, by the family that ships them. The contract
-// groups the three the build vocabulary flattens (distro.cue's pacstrap / debootstrap /
-// alpine_bootstrap), which is why this def exists instead of three fields: an `os:` node
-// says WHICH bootstrappers it has, and the grouping is what makes "an os may have several"
-// expressible as one field rather than as an implicit convention.
+// groups the two the build vocabulary flattens (distro.cue's pacstrap / debootstrap), which
+// is why this def exists instead of two fields: an `os:` node says WHICH bootstrappers it
+// has, and the grouping is what makes "an os may have several" expressible as one field
+// rather than as an implicit convention.
 type OsBootstrapper struct {
 	Pacstrap string `yaml:"pacstrap,omitempty" json:"pacstrap,omitempty"`
 
 	Debootstrap string `yaml:"debootstrap,omitempty" json:"debootstrap,omitempty"`
-
-	Alpine string `yaml:"alpine,omitempty" json:"alpine,omitempty"`
 }
 
 // #SourceImageRef — an OCI image reference, the way `podman pull` spells one: registry/repo,
