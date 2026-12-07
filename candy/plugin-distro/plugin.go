@@ -37,12 +37,11 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // req.GetReserved() (see Invoke), which is why serving a second kind needs a case there and
 // not only a row here.
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta("2026.176.3203",
-		[]sdk.ProvidedCapability{
-			{Class: "kind", Word: "distro", InputDef: "#DistroInput"},
-			{Class: "kind", Word: "os", InputDef: "#OsInput"},
-			{Class: "kind", Word: "source", InputDef: "#SourceInput"},
-		},
+	return sdk.NewMeta([]sdk.ProvidedCapability{
+		{Class: "kind", Word: "distro", InputDef: "#DistroInput"},
+		{Class: "kind", Word: "os", InputDef: "#OsInput"},
+		{Class: "kind", Word: "source", InputDef: "#SourceInput"},
+	},
 		schemaFS)
 }
 
