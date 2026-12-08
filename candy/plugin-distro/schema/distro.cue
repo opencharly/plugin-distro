@@ -68,11 +68,10 @@
 	rule:  string & !=""
 }
 
-// #DsLocalPkg — the local_pkg INSTALL machinery only (the source-build fields
-// pkg_glob/source_sentinel/build_template/dep_builder were removed with the
-// pkg/ source-build cutover: the `charly generate-packages` plugin builds the
-// package now, so the deploy-time + image-build paths only INSTALL the published
-// package via install_template/download_template). Mirrors spec #LocalPkg.
+// #DsLocalPkg — the local_pkg INSTALL machinery: the `charly release-package`
+// plugin builds the package, and the deploy-time and image-build paths only
+// INSTALL the published one via install_template/download_template. Mirrors
+// spec #LocalPkg.
 #DsLocalPkg: {
 	install_template:   string & !=""
 	probe:              string & !=""
