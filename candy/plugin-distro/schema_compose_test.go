@@ -15,20 +15,23 @@ import (
 )
 
 // composedServedSchema is the value a host reaches when it composes this plugin's served schema
-// with the contract — the same compose the params generator uses, offline.
-func composedServedSchema(t *testing.T) cue.Value {
+// with the contract — the same compose the params generator uses, offline. The context it was
+// built in is returned too, so every fixture is compiled in the SAME context as the composed
+// value: one context per test, no cross-context unification.
+func composedServedSchema(t *testing.T) (cue.Value, *cue.Context) {
 	t.Helper()
-	v, err := schemacompose.ServedSchema(cuecontext.New(), schemaFS, "schema")
+	ctx := cuecontext.New()
+	v, err := schemacompose.ServedSchema(ctx, schemaFS, "schema")
 	if err != nil {
 		t.Fatalf("compose the served schema against the contract: %v", err)
 	}
-	return v
+	return v, ctx
 }
 
 // TestServedSchemaImportsTheContract proves the three gate defs exist in the composed schema and
 // that each one accepts a document written to the contract's shape and refuses one that is not.
 func TestServedSchemaImportsTheContract(t *testing.T) {
-	schema := composedServedSchema(t)
+	schema, ctx := composedServedSchema(t)
 
 	cases := []struct {
 		def     string
@@ -62,11 +65,11 @@ func TestServedSchemaImportsTheContract(t *testing.T) {
 			if err := def.Err(); err != nil {
 				t.Fatalf("%s is not defined in the composed schema: %v", tc.def, err)
 			}
-			good := cuecontext.New().CompileString(tc.accepts)
+			good := ctx.CompileString(tc.accepts)
 			if err := def.Unify(good).Validate(cue.Concrete(true)); err != nil {
 				t.Errorf("%s refused a body the contract admits: %v", tc.def, err)
 			}
-			bad := cuecontext.New().CompileString(tc.refuses)
+			bad := ctx.CompileString(tc.refuses)
 			if err := def.Unify(bad).Validate(cue.Concrete(true)); err == nil {
 				t.Errorf("%s accepted a body the contract refuses — %s", tc.def, tc.why)
 			}
