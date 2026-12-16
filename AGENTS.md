@@ -13,10 +13,12 @@ Canonical files:
 - `candy/plugin-distro/plugin.go` — the kind server: the `resolve` row for the
   three kind words (the node's resolved value and its digest) and `NewServer()` /
   `NewMeta()`.
-- `candy/plugin-distro/schema/distro.cue` — the self-contained `#DistroInput`
-  and its `#Ds*` defs (single source for `params/cue_types_gen.go`).
-- `candy/plugin-distro/schema/os.cue` — `#OsInput` and the inner defs that word
-  alone carries.
+- `candy/plugin-distro/schema/distro.cue` — `#DistroInput`, the contract's
+  `#Distro` imported rather than copied (D-SCH-2), with `os.cue` and
+  `source.cue` the same for `#OsInput` and `#SourceInput`.
+- `candy/plugin-distro/schema_compose_test.go` — the control the imported
+  schema needs: the served schema composes against the contract, each gate def
+  accepts a contract-shaped body and refuses one the contract refuses.
 - `charly.yml` — the root project manifest (`discover: candy`).
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — user overview only; never agent guidance.
@@ -47,14 +49,10 @@ Canonical files:
 
 ## Modify this repo
 
-- Edit the `plugin-distro:` candy entity, the Go source, and
-  `schema/distro.cue` **together** — the schema is the single source for the
-  kind's `params/` struct and a faithful reproduction of the core `#Distro` wire
-  keys. A wire-key change must keep the host's canonicalisation through
-  `spec.Distro` valid.
+- Edit the `plugin-distro:` candy entity, the Go source, and the schema
+  **together**; the schema imports the contract's definitions and adds none, so
+  a shape change is a module-pin change here.
 - The entity name is the node KEY, never a body field.
-- `schema_parity_test.go` guards the served `#DistroInput` against drift from
-  spec's authored surface — keep it passing when spec changes.
 
 ## Landing
 

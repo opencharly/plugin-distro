@@ -20,13 +20,13 @@ itself in BOTH placements (compiled-in or out-of-process).
 
 ## The entity
 
-The authored body is validated at runtime against the self-contained
-`#DistroInput` (`schema/distro.cue`), spliced by the host. Its fields include:
+The authored body is validated at runtime against `#DistroInput` (`schema/distro.cue`), which is
+the contract's `#Distro` imported rather than copied, spliced by the host. Its fields include:
 
 - `bootstrap` — the install command + package list + cache mounts.
 - `format` — per-package-format templates (`section_field`, `uninstall_template`,
   `phase`, `validate`, `local_pkg`).
-- `base_user` — the pre-existing uid-1000 account of the upstream base image.
+- `base_user` — the name of the account an image of the os adopts (the contract's `#Name`).
 - `pacstrap` / `debootstrap` — bootstrap-from-scratch vocabulary.
 - `bootloader` / `disk_layout` / `installer` — the on-disk / unattended-install
   shape for bootstrap VMs.
@@ -47,20 +47,16 @@ debian:
     distro:
         bootstrap:
             install_cmd: apt-get update && apt-get install -y
-        base_user:
-            name: ubuntu
-            uid: 1000
-            gid: 1000
-            home: /home/ubuntu
+        base_user: ubuntu
 ```
 
 ## Layout
 
 - `candy/plugin-distro/` — the plugin module: `plugin.go` (the kind server's
   `resolve` row + `NewServer()` / `NewMeta()`), `schema/distro.cue` and
-  `schema/os.cue` (the self-contained `#DistroInput` / `#OsInput` and their inner
-  defs), `params/cue_types_gen.go`, `resolve_test.go`, `schema_parity_test.go`,
-  `source_parity_test.go`, `cmd/serve/main.go`.
+  `schema/os.cue` (the gate defs, each the contract's definition imported rather
+  than copied), `params/cue_types_gen.go`, `resolve_test.go`,
+  `schema_compose_test.go`, `cmd/serve/main.go`.
 - `charly.yml` — the root project manifest (`discover: candy`).
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 

@@ -115,3 +115,13 @@ func declaredKindWords(t *testing.T) []string {
 	sort.Strings(out)
 	return out
 }
+
+// contains reports whether list holds want.
+func contains(list []string, want string) bool {
+	for _, s := range list {
+		if s == want {
+			return true
+		}
+	}
+	return false
+}
