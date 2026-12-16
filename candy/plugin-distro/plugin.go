@@ -120,25 +120,24 @@ func resolvedValue(word string, body spec.Opaque) (any, error) {
 	}
 	switch word {
 	case "distro":
-		var v spec.Distro
-		if err := json.Unmarshal(raw, &v); err != nil {
-			return nil, fmt.Errorf("distro kind: decode body: %w", err)
-		}
-		return v, nil
+		return decodeAs[spec.Distro](word, raw)
 	case "os":
-		var v spec.Os
-		if err := json.Unmarshal(raw, &v); err != nil {
-			return nil, fmt.Errorf("os kind: decode body: %w", err)
-		}
-		return v, nil
+		return decodeAs[spec.Os](word, raw)
 	case "source":
-		var v spec.Source
-		if err := json.Unmarshal(raw, &v); err != nil {
-			return nil, fmt.Errorf("source kind: decode body: %w", err)
-		}
-		return v, nil
+		return decodeAs[spec.Source](word, raw)
 	}
 	return nil, fmt.Errorf("distro kind: the call names no word this plugin serves (%q)", word)
+}
+
+// decodeAs is one decode for every word: the words differ ONLY by type, so writing the decode
+// three times invites exactly the drift this plugin's parity tests exist to catch — one arm
+// gaining a step the others lack. The word is threaded through for the error prefix only.
+func decodeAs[T any](word string, raw []byte) (T, error) {
+	var v T
+	if err := json.Unmarshal(raw, &v); err != nil {
+		return v, fmt.Errorf("%s kind: decode body: %w", word, err)
+	}
+	return v, nil
 }
 
 // servedWord reads the call header's registry key and returns its word. The header is JSON on the
