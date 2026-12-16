@@ -4,13 +4,13 @@ package distrokind
 //
 // A kind is SERVABLE through NewMeta's {Class:"kind", Word:…, InputDef:…} capability and
 // AUTHORABLE through this candy's `plugin: providers:` list. They are read by different code:
-// NewMeta by the provider registry, the manifest list by charly/plugin_prescan.go:725 into
+// NewMeta by the host's describe handshake, the manifest list by charly/plugin_prescan.go into
 // `declaredKind`, which becomes spec.Threaded.Kinds — the ONLY recognition path now that
 // spec.KindWords is empty.
 //
-// #16 and #18 shipped capabilities without the matching manifest rows, so both kinds were
-// rejected at PARSE time ("no kind discriminator") while every test passed: Invoke and Describe
-// never touch the parser. This test is what makes the two lists one fact.
+// A capability with no matching manifest row is rejected at PARSE time ("no kind
+// discriminator") while `describe` and `resolve` answer it: neither of those touches the
+// parser, so this test is what makes the two lists one fact.
 
 import (
 	"context"
@@ -37,13 +37,13 @@ func TestManifestDeclaresExactlyTheAdvertisedKindWords(t *testing.T) {
 		t.Fatal("the manifest declares no kind provider — the extractor, not NewMeta, is broken")
 	}
 
-	// MISSING: advertised but not declared. The kind is servable and unparseable — the exact
-	// defect this PR fixes, and the one no schema or Invoke test can see.
+	// MISSING: advertised but not declared. The kind is servable and unparseable — the shape no
+	// schema, describe or resolve test can see.
 	for _, w := range advertised {
 		if !contains(declared, w) {
 			t.Errorf("NewMeta advertises kind %q but the candy manifest does not declare "+
 				"`- kind:%s`. an authored %s: node would be rejected at parse with "+
-				"\"no kind discriminator\", while every Invoke and Describe test passed",
+				"\"no kind discriminator\", while describe and resolve answered it",
 				w, w, w)
 		}
 	}
@@ -114,4 +114,14 @@ func declaredKindWords(t *testing.T) []string {
 	walk(any(doc))
 	sort.Strings(out)
 	return out
+}
+
+// contains reports whether list holds want.
+func contains(list []string, want string) bool {
+	for _, s := range list {
+		if s == want {
+			return true
+		}
+	}
+	return false
 }

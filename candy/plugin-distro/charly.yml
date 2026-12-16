@@ -1,11 +1,10 @@
 plugin-distro:
     candy:
         description: |-
-            The `distro` plugin KIND relocated into a candy: a KIND provider dispatching
-            via the pb Invoke(OpLoad) envelope (decode the authored `distro:` entity into
-            its core spec type, re-marshal as canonical JSON). Serves itself in BOTH
-            placements (compiled-in OR out-of-process) like the matching/exampleprobe
-            verbs + the init kind — no kit contract needed (kinds are pb-shape).
+            The `distro` plugin KIND: the kind words `distro`, `os` and `source`
+            served over the method table, each word's `resolve` row returning the node's
+            resolved value (its own canonical schema document) and its digest. Serves
+            itself in BOTH placements (compiled-in OR out-of-process).
         plugin:
             source: github.com/opencharly/plugin-distro/candy/plugin-distro
             providers:
