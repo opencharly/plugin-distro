@@ -46,7 +46,7 @@ type DistroInput struct {
 
 	Format map[string]DsFormat `yaml:"format,omitempty" json:"format,omitempty"`
 
-	Base_user DsBaseUser `yaml:"base_user,omitempty" json:"base_user,omitempty"`
+	Base_user string `yaml:"base_user,omitempty" json:"base_user,omitempty"`
 
 	Pacstrap DsPacstrap `yaml:"pacstrap,omitempty" json:"pacstrap,omitempty"`
 
@@ -133,16 +133,6 @@ type DsLocalPkg struct {
 	Probe string `yaml:"probe,omitempty" json:"probe"`
 
 	Download_template string `yaml:"download_template,omitempty" json:"download_template,omitempty"`
-}
-
-type DsBaseUser struct {
-	Name string `yaml:"name,omitempty" json:"name"`
-
-	Uid int64 `yaml:"uid,omitempty" json:"uid"`
-
-	Gid int64 `yaml:"gid,omitempty" json:"gid"`
-
-	Home string `yaml:"home,omitempty" json:"home"`
 }
 
 type DsPacstrap struct {
@@ -299,7 +289,7 @@ type OsInput struct {
 
 	Format map[string]DsFormat `yaml:"format,omitempty" json:"format,omitempty"`
 
-	Base_user DsBaseUser `yaml:"base_user,omitempty" json:"base_user,omitempty"`
+	Base_user string `yaml:"base_user,omitempty" json:"base_user,omitempty"`
 
 	Bootstrapper OsBootstrapper `yaml:"bootstrapper,omitempty" json:"bootstrapper,omitempty"`
 

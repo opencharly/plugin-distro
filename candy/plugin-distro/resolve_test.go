@@ -75,7 +75,7 @@ func TestResolveDistroKeepsEveryAuthoredField(t *testing.T) {
 		"bootstrap": {"install_cmd": "pacman -S"},
 		"workaround": ["no-check-certificate"],
 		"format": {"pac": {"install_cmd": "pacman -S"}},
-		"base_user": {"name": "user", "uid": 1000, "gid": 1000, "home": "/home/user"},
+		"base_user": "user",
 		"pacstrap": {"base_package": ["base"]},
 		"debootstrap": {"suite": "trixie"},
 		"bootloader": {"install_template": "echo install"},

@@ -36,7 +36,7 @@
 	bootstrap?:        #DsBootstrap
 	workaround?: [...string]
 	format?: {[string]: #DsFormat}
-	base_user?:        #DsBaseUser
+	base_user?:        string & =~"^[a-z][a-z0-9]*(-[a-z0-9]+)*$" // spec's #Name (D-NEST-4)
 	pacstrap?:         #DsPacstrap
 	debootstrap?:      #DsDebootstrap
 	bootloader?:       #DsBootloader
@@ -149,12 +149,6 @@
 	content: string
 	mode?:   string & =~"^0[0-7]{3,4}$"
 	when?:   string
-}
-#DsBaseUser: {
-	name: string & !=""
-	uid:  int & >=0
-	gid:  int & >=0
-	home: string & =~"^/"
 }
 #DsDnf: {
 	max_parallel_downloads?: int & >=1

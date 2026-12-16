@@ -83,22 +83,26 @@ func (server) Resolve(_ context.Context, in *pb.ResolveInput) (*pb.ResolveOutput
 	if err != nil {
 		return nil, fmt.Errorf("%s kind: marshal resolved value: %w", word, err)
 	}
-	digest, err := storekit.DigestOf(raw)
+	// The value travels inside #ResolveOutput as an opaque object, and the digest is the sha256 of
+	// exactly the bytes it occupies there: encoding/json sorts a map's keys, so the value's own
+	// marshal and its bytes inside the reply are the same.
+	var carried spec.Opaque
+	if err := json.Unmarshal(raw, &carried); err != nil {
+		return nil, fmt.Errorf("%s kind: decode resolved value: %w", word, err)
+	}
+	valueBytes, err := json.Marshal(carried)
+	if err != nil {
+		return nil, fmt.Errorf("%s kind: marshal resolved value: %w", word, err)
+	}
+	digest, err := storekit.DigestOf(valueBytes)
 	if err != nil {
 		return nil, fmt.Errorf("%s kind: digest resolved value: %w", word, err)
 	}
-	out, err := json.Marshal(resolveReply{Value: raw, Digest: digest})
+	out, err := json.Marshal(spec.ResolveOutput{Value: carried, Digest: spec.Digest(digest)})
 	if err != nil {
 		return nil, fmt.Errorf("%s kind: marshal reply: %w", word, err)
 	}
 	return &pb.ResolveOutput{Resolve: out}, nil
-}
-
-// resolveReply is #ResolveOutput on the wire: the resolved value as it travels, and that value's
-// digest.
-type resolveReply struct {
-	Value  json.RawMessage `json:"value"`
-	Digest string          `json:"digest"`
 }
 
 // resolvedValue decodes an authored body into the word's own type and returns it as that type,

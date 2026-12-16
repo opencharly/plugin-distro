@@ -11,7 +11,7 @@
 // header — the plugin schema must compile standalone while spec's defs must also generate
 // Go), and #DistroInput is a CLOSED struct, so it cannot be unified with five extra
 // fields. What is reused rather than duplicated is SIX of the ten inner shapes
-// (#DsBootstrap, #DsFormat, #DsDiskLayout, #DsBaseUser, #DsBootloader, #DsInstaller) — the
+// (#DsBootstrap, #DsFormat, #DsDiskLayout, #DsBootloader, #DsInstaller) — the
 // same defs #DistroInput uses, so an os node and a distro node cannot disagree about what a
 // `format:` block is. The other four are described under THE PARITY GUARD below.
 //
@@ -68,7 +68,7 @@
 	bootstrap?:       #DsBootstrap
 	workaround?:      [...string]
 	format?:          {[string]: #DsFormat}
-	base_user?:       #DsBaseUser
+	base_user?:       string & =~"^[a-z][a-z0-9]*(-[a-z0-9]+)*$" // spec's #Name
 	bootstrapper?:    #OsBootstrapper
 	bootloader?:      #DsBootloader
 	disk_layout?:     #DsDiskLayout
