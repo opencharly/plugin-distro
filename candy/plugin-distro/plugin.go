@@ -38,7 +38,9 @@ func NewMeta() *sdk.Meta {
 	return sdk.NewMeta([]sdk.ProvidedCapability{
 		{Class: "kind", Word: "distro", InputDef: "#DistroInput"},
 		{Class: "kind", Word: "os", InputDef: "#OsInput"},
-		{Class: "kind", Word: "source", InputDef: "#SourceInput"},
+		// Only the source word owns a rule DESIGN §12.4 assigns to a kind (D-VAL-19): distro and os
+		// own none, so they do not advertise the row (D-ROLE-1).
+		{Class: "kind", Word: "source", InputDef: "#SourceInput", Validates: true},
 	},
 		schemaFS)
 }
