@@ -7,11 +7,10 @@ plugin (`kind:distro`).
 A `kind:distro` entity is the build vocabulary that drives image and VM builds:
 the bootstrap command, per-format package templates (how `rpm:` / `pac:` / `deb:`
 sections become build steps), cache mounts, and the `base_user:` declaration
-(what uid-1000 account the upstream base image ships). The kind dispatches via
-the `pb` `Invoke(OpLoad)` envelope: it decodes the authored `distro:` entity into
-its core spec type and re-marshals it as canonical JSON. It serves itself in BOTH
-placements (compiled-in or out-of-process) — no kit contract is needed because
-kinds are `pb`-shape.
+(what uid-1000 account the upstream base image ships). The kind serves the method
+table's `resolve` row: it canonicalises the authored `distro:` entity through its
+core spec type and returns the node's resolved value with its digest. It serves
+itself in BOTH placements (compiled-in or out-of-process).
 
 ## What it provides
 
@@ -57,11 +56,11 @@ debian:
 
 ## Layout
 
-- `candy/plugin-distro/` — the plugin module: `plugin.go` (the kind provider +
-  `NewProvider()` / `NewMeta()`), `resolve.go` (the `OpResolve` de-type),
-  `schema/distro.cue` (the self-contained `#DistroInput` and its `#Ds*` defs),
-  `params/cue_types_gen.go`, `resolve_test.go`, `resolve_parity_test.go`,
-  `schema_parity_test.go`, `cmd/serve/main.go`.
+- `candy/plugin-distro/` — the plugin module: `plugin.go` (the kind server's
+  `resolve` row + `NewServer()` / `NewMeta()`), `schema/distro.cue` and
+  `schema/os.cue` (the self-contained `#DistroInput` / `#OsInput` and their inner
+  defs), `params/cue_types_gen.go`, `resolve_test.go`, `schema_parity_test.go`,
+  `source_parity_test.go`, `cmd/serve/main.go`.
 - `charly.yml` — the root project manifest (`discover: candy`).
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 

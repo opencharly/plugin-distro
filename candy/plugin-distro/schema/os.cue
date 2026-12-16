@@ -47,9 +47,6 @@
 // #OsBoot — the boot content of the disk form (DESIGN.cue:839).
 #OsBoot: {
 	firmware: *"uefi" | "bios" | "uefi_secure"
-	kernel?:  string & !=""
-	initrd?:  string & !=""
-	command_line?: string & !=""
 }
 
 // #OsInput — the authored body of an `os:` node.

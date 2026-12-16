@@ -336,15 +336,11 @@ func defFields(t *testing.T, src, name string) []string {
 	fieldRE := regexp.MustCompile(`(?:^|[,{])\s*([a-z_]+)[?!]?:`)
 	depth := 0
 	for i, line := range strings.Split(body, "\n") {
-		// Only the def's OWN level: a nested block's keys are not this def's fields.
-		scan := line
-		if i == 0 {
-			// A def written on one line carries its fields after the opening brace, e.g.
-			// `#Boot: {firmware: …, kernel?: …}`. Scanning from the line start is enough —
-			// the key itself has no `:`-terminated field shape the regex would match.
-		}
+		// Only the def's OWN level: a nested block's keys are not this def's fields. A def
+		// written on one line carries its fields after the opening brace, so its first line is
+		// scanned too — the key itself has no `:`-terminated field shape the regex would match.
 		if depth == 1 || i == 0 {
-			for _, m := range fieldRE.FindAllStringSubmatch(scan, -1) {
+			for _, m := range fieldRE.FindAllStringSubmatch(line, -1) {
 				out = append(out, m[1])
 			}
 		}

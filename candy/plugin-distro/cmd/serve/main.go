@@ -5,7 +5,7 @@ package main
 
 import (
 	distrokind "github.com/opencharly/plugin-distro/candy/plugin-distro"
-	"github.com/opencharly/sdk"
+	"github.com/opencharly/spec/transport"
 )
 
-func main() { sdk.Serve(distrokind.NewProvider(), distrokind.NewMeta()) }
+func main() { transport.Main(distrokind.NewServer(), distrokind.CLIMain) }

@@ -10,12 +10,13 @@ Canonical files:
 
 - `candy/plugin-distro/charly.yml` — the `plugin-distro:` candy entity
   (`plugin:` block, `plan:` check).
-- `candy/plugin-distro/plugin.go` — the kind provider (`Invoke(OpLoad)` decode →
-  canonical JSON; `Invoke(OpResolve)` de-type) and `NewProvider()`/`NewMeta()`.
-- `candy/plugin-distro/resolve.go` — the `OpResolve` projection into a
-  `ResolvedDistro` the build engine consumes.
+- `candy/plugin-distro/plugin.go` — the kind server: the `resolve` row for the
+  three kind words (the node's resolved value and its digest) and `NewServer()` /
+  `NewMeta()`.
 - `candy/plugin-distro/schema/distro.cue` — the self-contained `#DistroInput`
   and its `#Ds*` defs (single source for `params/cue_types_gen.go`).
+- `candy/plugin-distro/schema/os.cue` — `#OsInput` and the inner defs that word
+  alone carries.
 - `charly.yml` — the root project manifest (`discover: candy`).
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — user overview only; never agent guidance.

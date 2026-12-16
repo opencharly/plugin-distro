@@ -21,13 +21,13 @@
 // the base, not to resolve base refs). It is a faithful reproduction of the core
 // #Distro (schema/distro.cue) — the same authored WIRE keys, so the host validates a
 // real distro entity (incl. the binary-embedded build vocabulary), and the plugin's
-// Invoke canonicalises the body back through the core spec.Distro type (which DistroDef
+// resolve row canonicalises the body back through the core spec.Distro type (which DistroDef
 // aliases and the generator/format code consumes via the Distros() accessor).
 //
 // NAME: in node-form the entity name is the top-level node KEY, not a body field, so
 // the assembled entity body NEVER carries `name`; #Distro has no name field either, so
 // there is nothing to make optional here. @go() annotations are dropped (they steer the
-// CORE spec codegen only; the validator ignores attributes, the plugin Invoke decodes
+// CORE spec codegen only; the validator ignores attributes, the plugin's resolve row decodes
 // into spec.Distro, so the generated params struct's Go names are cosmetic for a builtin).
 #DistroInput: {
 	inherits?:         string & =~"^[a-z0-9]+(-[a-z0-9]+)*$"

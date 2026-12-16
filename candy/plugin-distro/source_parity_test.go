@@ -210,7 +210,7 @@ func unionArms(t *testing.T, src, defName string) []string {
 // TestNewMetaAdvertisesBothVocabularyWords is the capability-registration half, and it is the one
 // a green suite otherwise cannot see.
 //
-// Every other test in this package calls provider{}.Invoke(...) DIRECTLY, bypassing NewMeta. So a
+// Every other test in this package calls server{}.Resolve(...) DIRECTLY, bypassing NewMeta. So a
 // misspelled Word ("sorce") or a wrong InputDef would make the kind unreachable from a real host
 // and ship green: nothing would fail, because nothing would ask the plugin what it serves.
 //
@@ -238,7 +238,7 @@ func TestNewMetaAdvertisesBothVocabularyWords(t *testing.T) {
 	for word, def := range want {
 		if _, ok := got[word]; !ok {
 			t.Errorf("Describe does not advertise the %q kind — an authored %s: node would be "+
-				"unreachable from a host, and every direct Invoke test would still pass",
+				"unreachable from a host, and every direct Resolve test would still pass",
 				word, word)
 			continue
 		}
@@ -373,7 +373,11 @@ func TestSourceInputAdmitsExactlyOneOrigin(t *testing.T) {
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			err := in.Unify(in.Context().CompileString(tc.body)).Validate(cue.Concrete(true))
+			compiled := cuecontext.New().CompileString(tc.body)
+			if err := compiled.Err(); err != nil {
+				t.Fatalf("compiling the fixture %q: %v", tc.body, err)
+			}
+			err := in.Unify(compiled).Validate(cue.Concrete(true))
 			if tc.reject && err == nil {
 				t.Errorf("#SourceInput ACCEPTED %q — %s", tc.name, tc.why)
 			}
