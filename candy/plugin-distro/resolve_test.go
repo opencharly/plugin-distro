@@ -63,9 +63,9 @@ func mustResolve(t *testing.T, key, body string) map[string]any {
 }
 
 // TestResolveDistroKeepsEveryAuthoredField is the guard against a resolver that accepts a field
-// everywhere and then loses it on the way out. `disk_layout` and `installer` were both authored,
-// validated cleanly, and silently arrived nil at the consumer once; that class is what this
-// table covers, field by field.
+// everywhere and then loses it on the way out. A field that validates and then reaches the
+// consumer as its zero value is this table's subject: every field of the distro schema is
+// authored here, and one that does not come back fails by name.
 func TestResolveDistroKeepsEveryAuthoredField(t *testing.T) {
 	// Every field set to something non-zero and distinguishable.
 	const body = `{
