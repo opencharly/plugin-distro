@@ -81,9 +81,9 @@ func TestValidateSourceStartedByABoxNeedsOS(t *testing.T) {
 	}
 }
 
-// D-VAL-19 covers a pod and a vm too, not only a box.
-func TestValidateSourceStartedByPodOrVMNeedsOS(t *testing.T) {
-	for _, kind := range []string{"pod", "vm"} {
+// D-VAL-19 covers a pod, a vm and an agent too, not only a box.
+func TestValidateSourceStartedByPodVMOrAgentNeedsOS(t *testing.T) {
+	for _, kind := range []string{"pod", "vm", "agent"} {
 		res := map[string]refNode{"starter": {kind: kind, value: map[string]any{"from": "mysrc"}}}
 		diags, err := validateCall(t, "kind:source", "mysrc", sourceTestBody(nil), res)
 		if err != nil {
