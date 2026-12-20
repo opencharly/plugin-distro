@@ -18,7 +18,7 @@ import (
 // kind and defaults-resolved value. The reply is #ValidateOutput — diagnostics only, the body is
 // never mutated (§12.2).
 //
-// The one rule: D-VAL-19 — a source that a box, `pod` or `vm` starts from names an `os` (D-SRC-2);
+// The one rule: D-VAL-19 — a source that a box, `pod`, `vm` or `agent` starts from names an `os` (D-SRC-2);
 // only a volume (`pull: {source: …}`) may start from a source without one. A `distro` or `os` word
 // owns no rule, so a validate call naming them is refused.
 func (server) Validate(_ context.Context, in *proto.ValidateInput) (*proto.ValidateOutput, error) {
@@ -49,12 +49,12 @@ func sourceDiagnostics(node spec.NodeInput) []spec.Diagnostic {
 	if _, hasOS := node.Body["os"]; hasOS {
 		return nil
 	}
-	// No `os`: every box, pod or vm of the load whose `from:` is this source is a violation. A
+	// No `os`: every box, pod, vm or agent of the load whose `from:` is this source is a violation. A
 	// volume's pull names its source another way and is the admitted case.
 	var starters []string
 	for ref, r := range node.Reference {
 		switch string(r.Kind) {
-		case "box", "pod", "vm":
+		case "box", "pod", "vm", "agent":
 			if from, _ := r.Value["from"].(string); from == string(node.Identity) {
 				starters = append(starters, fmt.Sprintf("%s %q", r.Kind, ref))
 			}
@@ -67,6 +67,6 @@ func sourceDiagnostics(node spec.NodeInput) []spec.Diagnostic {
 	return []spec.Diagnostic{{
 		Severity: spec.SeverityError,
 		Path:     "os",
-		Message:  fmt.Sprintf("source %q is started from by %s and names no os: a source a box, pod or vm starts from names an os (D-VAL-19)", node.Identity, strings.Join(starters, ", ")),
+		Message:  fmt.Sprintf("source %q is started from by %s and names no os: a source a box, pod, vm or agent starts from names an os (D-VAL-19)", node.Identity, strings.Join(starters, ", ")),
 	}}
 }
