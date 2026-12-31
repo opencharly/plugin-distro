@@ -1,74 +1,31 @@
 # plugin-distro
 
-The `distro` build-vocabulary kind for OpenCharly — the per-distro bootstrap
-command, package-format templates, and base-user declaration, relocated into a
-plugin (`kind:distro`).
-
-A `kind:distro` entity is the build vocabulary that drives image and VM builds:
-the bootstrap command, per-format package templates (how `rpm:` / `pac:` / `deb:`
-sections become build steps), cache mounts, and the `base_user:` declaration
-(what uid-1000 account the upstream base image ships). The kind serves the method
-table's `resolve` row: it canonicalises the authored `distro:` entity through its
-core spec type and returns the node's resolved value with its digest. It serves
-itself in BOTH placements (compiled-in or out-of-process).
+The kind `distro`: the build vocabulary of a distribution, from its bootstrap command to its base user.
 
 ## What it provides
 
-| Capability | Surface |
-|---|---|
-| `kind:distro` | the `distro:` build-vocabulary entity |
+- `kind:distro` — one node for one distribution's build vocabulary: the bootstrap command, the package-format templates, the base user, and the bootstrap-from-scratch and unattended-install shapes for a bootstrap VM.
 
 ## The entity
 
-The authored body is validated at runtime against `#DistroInput` (`schema/distro.cue`), which is
-the contract's `#Distro` imported rather than copied, spliced by the host. Its fields include:
+The authored body is the contract's `#Distro`, imported rather than copied (`schema/distro.cue`). Its fields include:
 
-- `bootstrap` — the install command + package list + cache mounts.
-- `format` — per-package-format templates (`section_field`, `uninstall_template`,
-  `phase`, `validate`, `local_pkg`).
-- `base_user` — the name of the account an image of the os adopts (the contract's `#Name`).
+- `bootstrap` — the install command, the packages and the cache mounts.
+- `format` — per-package-format templates (`section_field`, `uninstall_template`, `present_template`, `phase`, `validate`, `local_pkg`).
+- `base_user` — the name of the account an image of the os adopts.
 - `pacstrap` / `debootstrap` — bootstrap-from-scratch vocabulary.
-- `bootloader` / `disk_layout` / `installer` — the on-disk / unattended-install
-  shape for bootstrap VMs.
+- `bootloader` / `disk_layout` / `installer` — the on-disk and unattended-install shape for bootstrap VMs.
 - `inherits` / `inherit_packages` / `version` / `workaround` / `dnf`.
-
-## How to use it
-
-Compose the plugin candy in a project's `candy:` list:
-
-```yaml
-- '@github.com/opencharly/plugin-distro/candy/plugin-distro:<tag>'
-```
-
-Then author a `distro:` entity:
-
-```yaml
-debian:
-    distro:
-        bootstrap:
-            install_cmd: apt-get update && apt-get install -y
-        base_user: ubuntu
-```
 
 ## Layout
 
-- `candy/plugin-distro/` — the plugin module: `plugin.go` (the kind server's
-  `resolve` row + `NewServer()` / `NewMeta()`), `schema/distro.cue` and
-  `schema/os.cue` (the gate defs, each the contract's definition imported rather
-  than copied), `params/cue_types_gen.go`, `resolve_test.go`,
-  `schema_compose_test.go`, `cmd/serve/main.go`.
-- `charly.yml` — the root project manifest (`discover: candy`).
-- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
+- `plugin.go` — the kind server: `NewServer()` serves the `distro` kind row over the method table.
+- `schema/distro.cue` — `#Distro`, the contract's definition imported rather than copied.
+- `cmd/serve/main.go` — the out-of-process entrypoint.
+- `charly.yml` — the repository manifest (`repo:`, the plugin's `module:` and `provide:`).
 
-## Related
+## OpenCharly
 
-- Owning skill: `/charly-build:build` — the build vocabulary (`distro:` /
-  `builder:` / `init:`), the `base_user:` declaration, and the per-distro
-  bootstrap/format templates. This candy carries no `skill:` entity of its own;
-  the gap is tracked in
-  [opencharly/opencharly#291](https://github.com/opencharly/opencharly/issues/291).
-- `/charly-image:layer` — the candy authoring surface and the package surface the
-  `distro:` map drives.
-- `/charly-internals:plugin` — the plugin/provider model, including the `kind`
-  provider class.
-- [`opencharly/charly`](https://github.com/opencharly/charly) — the charly CLI.
+- Documentation: https://opencharly.ai
+- Development happens in the [opencharly/opencharly](https://github.com/opencharly/opencharly) umbrella: its README is the development setup, its `AGENTS.md` is the rulebook.
+- Issues: file them in this repository, through the org issue form.
